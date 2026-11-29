@@ -135,12 +135,15 @@
             height: 320px;
             width: 100%;
         }
-        .tabela-wrapper {
+        .tabela-scroll {
+            width: 100%;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
         table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
             font-size: 0.9rem;
         }
         th {
@@ -187,11 +190,12 @@
             background-color: #f8fafc;
         }
         .col-fixa {
+            position: -webkit-sticky;
             position: sticky;
             left: 0;
             z-index: 2;
             background-color: #ffffff;
-            box-shadow: 2px 0 5px -2px rgba(15, 23, 42, 0.14);
+            box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.16);
         }
         th.col-fixa {
             z-index: 3;
@@ -253,7 +257,7 @@
     <div class="container">
         <header>
             <h1>Desempenho da Carteira XTB</h1>
-            <span class="meta">Atualizado em: 29/11/2026 23:29</span>
+            <span class="meta">Atualizado em: 29/11/2026 23:41</span>
         </header>
 
         
@@ -270,7 +274,7 @@
             <div class="card">
                 <div class="kpi-titulo">Perda/Lucro Não Realizado</div>
                 <div class="kpi-valor positivo">+68,82 €</div>
-                <div class="kpi-sub positivo">+4.31% sobre investido</div>
+                <div class="kpi-valor positivo">+4.31%</div>
             </div>
             <div class="card">
                 <div class="kpi-titulo">Perda/Lucro Realizado (Vendas)</div>
@@ -323,8 +327,9 @@
             </div>
         </div>
 
-        <div class="card tabela-wrapper">
+        <div class="card">
             <h2 class="secao-titulo">Posições Abertas</h2>
+            <div class="tabela-scroll">
             <table>
                 <thead>
                     <tr>
@@ -622,6 +627,7 @@
         
                 </tbody>
             </table>
+            </div>
         </div>
 
         
