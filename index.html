@@ -186,6 +186,23 @@
         tr:hover {
             background-color: #f8fafc;
         }
+        .col-fixa {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background-color: #ffffff;
+            box-shadow: 2px 0 5px -2px rgba(15, 23, 42, 0.14);
+        }
+        th.col-fixa {
+            z-index: 3;
+            background-color: #f1f5f9;
+        }
+        th.ordenavel.col-fixa:hover {
+            background-color: #e2e8f0;
+        }
+        tr:hover td.col-fixa {
+            background-color: #f8fafc;
+        }
         .mono {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.8rem;
@@ -236,7 +253,7 @@
     <div class="container">
         <header>
             <h1>Desempenho da Carteira XTB</h1>
-            <span class="meta">Atualizado em: 29/11/2026 23:18</span>
+            <span class="meta">Atualizado em: 29/11/2026 23:29</span>
         </header>
 
         
@@ -311,7 +328,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th class="ordenavel" onclick="ordenarTabela(0, 'text', this)">Ticker<span class="seta"></span></th>
+                        <th class="ordenavel col-fixa" onclick="ordenarTabela(0, 'text', this)">Ticker<span class="seta"></span></th>
                         <th class="ordenavel" onclick="ordenarTabela(1, 'text', this)">ISIN<span class="seta"></span></th>
                         <th class="num ordenavel" onclick="ordenarTabela(2, 'num', this)">TER<span class="seta"></span></th>
                         <th class="num ordenavel" onclick="ordenarTabela(3, 'num', this)">Volume<span class="seta"></span></th>
@@ -334,7 +351,7 @@
                 <tbody>
                     
         <tr>
-            <td><strong>VGWE</strong></td>
+            <td class="col-fixa"><strong>VGWE</strong></td>
             <td class="mono">IE00BK5BR626</td>
             <td class="num neutro">0.29%</td>
             <td class="num">3.2500</td>
@@ -361,7 +378,7 @@
         </tr>
         
         <tr>
-            <td><strong>SEC0</strong></td>
+            <td class="col-fixa"><strong>SEC0</strong></td>
             <td class="mono">IE00I8KRLL9</td>
             <td class="num neutro">0.35%</td>
             <td class="num">16.9402</td>
@@ -388,7 +405,7 @@
         </tr>
         
         <tr>
-            <td><strong>CEMS</strong></td>
+            <td class="col-fixa"><strong>CEMS</strong></td>
             <td class="mono">IE00BQN1K901</td>
             <td class="num neutro">0.25%</td>
             <td class="num">16.1960</td>
@@ -415,7 +432,7 @@
         </tr>
         
         <tr>
-            <td><strong>IS3S</strong></td>
+            <td class="col-fixa"><strong>IS3S</strong></td>
             <td class="mono">IE00BP3QZB59</td>
             <td class="num neutro">0.25%</td>
             <td class="num">3.0185</td>
@@ -442,7 +459,7 @@
         </tr>
         
         <tr>
-            <td><strong>4GLD</strong></td>
+            <td class="col-fixa"><strong>4GLD</strong></td>
             <td class="mono">DE000A0S9GB0</td>
             <td class="num neutro">0.00%</td>
             <td class="num">1.6139</td>
@@ -469,7 +486,7 @@
         </tr>
         
         <tr>
-            <td><strong>SPYL</strong></td>
+            <td class="col-fixa"><strong>SPYL</strong></td>
             <td class="mono">IE00XZSV718</td>
             <td class="num neutro">0.03%</td>
             <td class="num">8.2848</td>
@@ -496,7 +513,7 @@
         </tr>
         
         <tr>
-            <td><strong>RENW</strong></td>
+            <td class="col-fixa"><strong>RENW</strong></td>
             <td class="mono">IE00BK5BCH80</td>
             <td class="num neutro">0.49%</td>
             <td class="num">9.3880</td>
@@ -523,7 +540,7 @@
         </tr>
         
         <tr>
-            <td><strong>XESC</strong></td>
+            <td class="col-fixa"><strong>XESC</strong></td>
             <td class="mono">LU0380865021</td>
             <td class="num neutro">0.09%</td>
             <td class="num">1.0510</td>
@@ -550,7 +567,7 @@
         </tr>
         
         <tr>
-            <td><strong>IB1T</strong></td>
+            <td class="col-fixa"><strong>IB1T</strong></td>
             <td class="mono">XS2940466316</td>
             <td class="num neutro">0.15%</td>
             <td class="num">17.0000</td>
@@ -577,7 +594,7 @@
         </tr>
         
         <tr>
-            <td><strong>ANAV</strong></td>
+            <td class="col-fixa"><strong>ANAV</strong></td>
             <td class="mono">IE000QDFFK00</td>
             <td class="num neutro">0.14%</td>
             <td class="num">3.0000</td>
