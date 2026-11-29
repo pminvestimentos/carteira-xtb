@@ -257,7 +257,7 @@
     <div class="container">
         <header>
             <h1>Desempenho da Carteira XTB</h1>
-            <span class="meta">Atualizado em: 29/11/2026 23:41</span>
+            <span class="meta">Atualizado em: 29/11/2026 23:56</span>
         </header>
 
         
@@ -341,7 +341,7 @@
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(5, 'num', this)"><div class="th-texto"><div>Preço</div><div>Médio</div></div><span class="seta"></span></th>
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(6, 'num', this)"><div class="th-texto"><div>Preço</div><div>Atual</div></div><span class="seta"></span></th>
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(7, 'num', this)"><div class="th-texto"><div>Preço</div><div>Máximo</div></div><span class="seta"></span></th>
-                        <th class="num ordenavel" onclick="ordenarTabela(8, 'num', this)">Drawdown<span class="seta"></span></th>
+                        <th class="num ordenavel" onclick="ordenarTabela(8, 'dd_pct', this)">Drawdown<span class="seta"></span></th>
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(9, 'num', this)"><div class="th-texto"><div>Valor</div><div>Atual</div></div><span class="seta"></span></th>
                         <th class="num ordenavel" onclick="ordenarTabela(10, 'num', this)">Lucro/Perda<span class="seta"></span></th>
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(11, 'num', this)"><div class="th-texto"><div>Taxa</div><div>Retorno</div></div><span class="seta"></span></th>
@@ -906,19 +906,31 @@
             graficoPercentagens.update();
         }
 
-        function extrairValorOrdenacao(texto, tipo) {
-            const primeiraLinha = ((texto || '').split('\n')[0] || '').trim();
+        function parseNumeroPT(str) {
+            if (!str) return null;
+            const limpo = str.replace(/[€%\s⚠]/g, '').trim();
+            if (!limpo || limpo === 'N/D' || limpo === '—') return null;
+            const num = limpo.includes(',')
+                ? Number(limpo.replace(/\./g, '').replace(',', '.'))
+                : Number(limpo);
+            return Number.isNaN(num) ? null : num;
+        }
+
+        function extrairValorOrdenacao(texto, tipo, celula) {
+            const linhas = (texto || '').split('\n').map(l => l.trim()).filter(Boolean);
+            const primeiraLinha = linhas[0] || '';
             if (!primeiraLinha || primeiraLinha === 'N/D' || primeiraLinha === '—') {
                 return null;
             }
             if (tipo === 'text') {
                 return primeiraLinha.toLowerCase();
             }
-            const numStr = primeiraLinha.replace(/[€%\s⚠]/g, '');
-            const num = numStr.includes(',')
-                ? Number(numStr.replace(/\./g, '').replace(',', '.'))
-                : Number(numStr);
-            return Number.isNaN(num) ? null : num;
+            if (tipo === 'dd_pct') {
+                const subPct = celula?.querySelector('.sub-pct')?.innerText?.trim();
+                const pctTexto = subPct || linhas[linhas.length - 1] || '';
+                return parseNumeroPT(pctTexto);
+            }
+            return parseNumeroPT(primeiraLinha);
         }
 
         function ordenarTabela(colunaIdx, tipo, thClicado) {
@@ -936,8 +948,8 @@
             const dir = novaOrdem === 'asc' ? 1 : -1;
 
             linhas.sort((a, b) => {
-                const valA = extrairValorOrdenacao(a.children[colunaIdx]?.innerText, tipo);
-                const valB = extrairValorOrdenacao(b.children[colunaIdx]?.innerText, tipo);
+                const valA = extrairValorOrdenacao(a.children[colunaIdx]?.innerText, tipo, a.children[colunaIdx]);
+                const valB = extrairValorOrdenacao(b.children[colunaIdx]?.innerText, tipo, b.children[colunaIdx]);
 
                 if (valA === null && valB === null) return 0;
                 if (valA === null) return 1;
