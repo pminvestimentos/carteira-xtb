@@ -236,14 +236,14 @@
     <div class="container">
         <header>
             <h1>Desempenho da Carteira XTB</h1>
-            <span class="meta">Atualizado em: 29/11/2026 22:14</span>
+            <span class="meta">Atualizado em: 29/11/2026 23:18</span>
         </header>
 
         
 
         <div class="kpis">
             <div class="card">
-                <div class="kpi-titulo">Capital Investido (Aberto)</div>
+                <div class="kpi-titulo">Capital Investido</div>
                 <div class="kpi-valor">1.595,17 €</div>
             </div>
             <div class="card">
@@ -251,12 +251,12 @@
                 <div class="kpi-valor">1.663,99 €</div>
             </div>
             <div class="card">
-                <div class="kpi-titulo">P/L Não Realizado</div>
+                <div class="kpi-titulo">Perda/Lucro Não Realizado</div>
                 <div class="kpi-valor positivo">+68,82 €</div>
                 <div class="kpi-sub positivo">+4.31% sobre investido</div>
             </div>
             <div class="card">
-                <div class="kpi-titulo">P/L Realizado (Vendas)</div>
+                <div class="kpi-titulo">Perda/Lucro Realizado (Vendas)</div>
                 <div class="kpi-valor positivo">+3,72 €</div>
             </div>
             <div class="card">
@@ -315,18 +315,18 @@
                         <th class="ordenavel" onclick="ordenarTabela(1, 'text', this)">ISIN<span class="seta"></span></th>
                         <th class="num ordenavel" onclick="ordenarTabela(2, 'num', this)">TER<span class="seta"></span></th>
                         <th class="num ordenavel" onclick="ordenarTabela(3, 'num', this)">Volume<span class="seta"></span></th>
-                        <th class="num ordenavel" onclick="ordenarTabela(4, 'num', this)">Investido<span class="seta"></span></th>
+                        <th class="num ordenavel th-duplo" onclick="ordenarTabela(4, 'num', this)"><div class="th-texto"><div>Capital</div><div>Investido</div></div><span class="seta"></span></th>
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(5, 'num', this)"><div class="th-texto"><div>Preço</div><div>Médio</div></div><span class="seta"></span></th>
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(6, 'num', this)"><div class="th-texto"><div>Preço</div><div>Atual</div></div><span class="seta"></span></th>
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(7, 'num', this)"><div class="th-texto"><div>Preço</div><div>Máximo</div></div><span class="seta"></span></th>
                         <th class="num ordenavel" onclick="ordenarTabela(8, 'num', this)">Drawdown<span class="seta"></span></th>
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(9, 'num', this)"><div class="th-texto"><div>Valor</div><div>Atual</div></div><span class="seta"></span></th>
                         <th class="num ordenavel" onclick="ordenarTabela(10, 'num', this)">Lucro/Perda<span class="seta"></span></th>
-                        <th class="num ordenavel" onclick="ordenarTabela(11, 'num', this)">Retorno<span class="seta"></span></th>
+                        <th class="num ordenavel th-duplo" onclick="ordenarTabela(11, 'num', this)"><div class="th-texto"><div>Taxa</div><div>Retorno</div></div><span class="seta"></span></th>
                         <th class="num ordenavel" onclick="ordenarTabela(12, 'num', this)">XIRR<span class="seta"></span></th>
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(13, 'num', this)"><div class="th-texto"><div>Volat.</div><div>Anual</div></div><span class="seta"></span></th>
-                        <th class="num ordenavel" onclick="ordenarTabela(14, 'num', this)">Alocação<span class="seta"></span></th>
-                        <th class="num ordenavel" onclick="ordenarTabela(15, 'num', this)">Alvo<span class="seta"></span></th>
+                        <th class="num ordenavel th-duplo" onclick="ordenarTabela(14, 'num', this)"><div class="th-texto"><div>Alocação</div><div>Atual</div></div><span class="seta"></span></th>
+                        <th class="num ordenavel th-duplo" onclick="ordenarTabela(15, 'num', this)"><div class="th-texto"><div>Alocação</div><div>Alvo</div></div><span class="seta"></span></th>
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(16, 'num', this)"><div class="th-texto"><div>Desvio</div><div>Alvo</div></div><span class="seta"></span></th>
                         <th class="num ordenavel th-duplo" onclick="ordenarTabela(17, 'num', this)"><div class="th-texto"><div>Perda/Lucro</div><div>Realizado</div></div><span class="seta"></span></th>
                     </tr>
@@ -687,7 +687,7 @@
                         tension: 0.15
                     },
                     {
-                        label: 'P/L Não Realizado (€)',
+                        label: 'Perda/Lucro Não Realizado (€)',
                         data: dadosCompletos.pl_aberto,
                         borderColor: '#16a34a',
                         backgroundColor: 'rgba(22, 163, 74, 0.08)',
@@ -780,8 +780,7 @@
                         pointHoverRadius: 4,
                         fill: false,
                         tension: 0.15,
-                        spanGaps: false,
-                        hidden: true
+                        spanGaps: false
                     },
                     {
                         label: 'Taxa de Rentabilidade (%)',
